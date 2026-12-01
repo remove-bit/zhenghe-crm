@@ -84,6 +84,7 @@ function modal({ title, body, foot, size = '' }) {
   const cancel = $('.modal-cancel', root);
   if (cancel) cancel.onclick = close;
   $('.modal-overlay', root).onclick = (e) => { if (e.target === $('.modal-overlay', root)) close(); };
+  enhanceTables($('.modal-body', root));
   return { el: root, close };
 }
 function confirmBox(msg, onOk) {
@@ -165,12 +166,33 @@ const userName = (id) => {
 };
 
 /* ---------------- 导航 & 渲染 ---------------- */
+const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
+
+// 关闭移动端抽屉
+function closeDrawer() {
+  $('#sidebar').classList.remove('open');
+  $('#sidebar-overlay').classList.remove('show');
+  document.body.classList.remove('nav-open');
+}
+// 打开/切换移动端抽屉
+function toggleDrawer() {
+  const open = $('#sidebar').classList.toggle('open');
+  $('#sidebar-overlay').classList.toggle('show', open);
+  document.body.classList.toggle('nav-open', open);
+}
+
 function setupNav() {
   $$('.nav-item').forEach(item => {
-    item.onclick = () => { navigate(item.dataset.view); };
+    item.onclick = () => { navigate(item.dataset.view); if (isMobile()) closeDrawer(); };
   });
-  $('#menu-btn').onclick = () => $('#sidebar').classList.toggle('collapsed');
+  // 汉堡按钮：手机开抽屉，桌面折叠侧栏
+  $('#menu-btn').onclick = () => { isMobile() ? toggleDrawer() : $('#sidebar').classList.toggle('collapsed'); };
   $('#sidebar-toggle').onclick = () => $('#sidebar').classList.toggle('collapsed');
+  $('#sidebar-overlay').onclick = closeDrawer;
+  // 横竖屏/窗口切换时清理抽屉状态
+  window.addEventListener('resize', () => { if (!isMobile()) closeDrawer(); });
+  // 手机返回键 / ESC 关闭抽屉
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
   $('#logout-btn').onclick = async () => { try { await post('/logout'); } catch {} showLogin(); };
   $('#refresh-btn').onclick = () => render();
 }
@@ -201,9 +223,25 @@ async function render() {
       default: content.innerHTML = '<div class="empty">页面不存在</div>';
     }
     await updateTaskBadge();
+    enhanceTables(content);
   } catch (err) {
     content.innerHTML = `<div class="empty"><div class="empty-ico">⚠</div><p>${esc(err.message)}</p></div>`;
   }
+}
+
+// 小屏表格卡片化：为每个 td 注入表头文字，供 CSS 用 ::before 显示字段名
+function enhanceTables(root) {
+  $$('table', root).forEach(table => {
+    const heads = $$('th', table).map(th => th.textContent.trim());
+    if (!heads.length) return;
+    table.classList.add('responsive-table');
+    $$('tbody tr', table).forEach(tr => {
+      const cells = [...tr.children].filter(c => c.tagName === 'TD' || c.tagName === 'TH');
+      cells.forEach((td, i) => {
+        if (heads[i] && !td.dataset.label) td.dataset.label = heads[i];
+      });
+    });
+  });
 }
 async function updateTaskBadge() {
   try {

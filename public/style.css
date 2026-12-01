@@ -238,3 +238,113 @@ tbody tr:last-child td{border-bottom:none}
 .db-table-count{font-size:11px;background:#f1f5f9;color:var(--text-soft);padding:1px 8px;border-radius:10px}
 .db-table-item.active .db-table-count{background:#fff;color:var(--primary)}
 @media(max-width:900px){#content>div[style*="grid-template-columns:220px"]{grid-template-columns:1fr!important}}
+
+/* ==================== 移动端适配（≤768px） ==================== */
+.sidebar-overlay{display:none}
+
+@media(max-width:768px){
+  /* —— 顶栏 —— */
+  .topbar{padding:0 14px;gap:10px;height:56px}
+  .menu-btn{display:block;font-size:22px;padding:4px 6px;margin-left:-6px;flex-shrink:0}
+  .topbar-title{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar-right{gap:4px}
+  .user-info{display:none}
+  .logout-btn{font-size:12px;padding:5px 8px}
+
+  /* —— 侧栏抽屉 —— */
+  .sidebar{position:fixed;left:0;top:0;bottom:0;z-index:110;width:260px;
+    transform:translateX(-100%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(15,23,42,.3)}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar.collapsed{width:260px}
+  .sidebar.collapsed .sidebar-brand>div:last-child,
+  .sidebar.collapsed .nav-item span:not(.badge),
+  .sidebar.collapsed .nav-group{display:block}
+  .sidebar.collapsed .nav-item{justify-content:flex-start;padding:10px 12px}
+  .sidebar-toggle{display:none}
+  .sidebar-overlay{display:block;position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.5);
+    opacity:0;visibility:hidden;transition:opacity .25s}
+  .sidebar-overlay.show{opacity:1;visibility:visible}
+  body.nav-open{overflow:hidden}
+
+  /* —— 内容区 —— */
+  .content{padding:16px 14px}
+  .page-head{margin-bottom:16px}
+  .page-head h2{font-size:19px}
+  .head-actions{width:100%}
+  .head-actions .btn{flex:1;min-width:0}
+  .card-header{padding:14px 16px}
+  .card-body{padding:16px}
+
+  /* —— 工具栏 —— */
+  .toolbar{gap:8px}
+  .search-box{min-width:100%;max-width:none;flex-basis:100%}
+  .toolbar select.filter{flex:1;min-width:0;min-width:calc(50% - 4px)}
+
+  /* —— 统计卡片：两列 —— */
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stat-card{padding:14px;gap:10px}
+  .stat-icon{width:38px;height:38px;font-size:18px;border-radius:9px}
+  .stat-value{font-size:21px}
+  .stat-label{font-size:11px}
+  .stat-sub{font-size:10px}
+
+  /* —— 表格卡片化 —— */
+  .responsive-table,.responsive-table tbody,.responsive-table tr,.responsive-table td{display:block;width:100%}
+  .responsive-table thead{display:none}
+  .responsive-table tbody{margin:0 -4px}
+  .responsive-table tbody tr{background:#fff;border:1px solid var(--border);border-radius:10px;
+    margin:0 0 12px;padding:12px 14px;box-shadow:var(--shadow)}
+  .responsive-table tbody tr:hover{background:#fff}
+  .responsive-table td{border:none;padding:7px 0;white-space:normal;text-align:left;
+    display:flex;align-items:flex-start;gap:12px;min-height:32px}
+  .responsive-table td::before{content:attr(data-label);flex:0 0 66px;color:var(--text-soft);
+    font-size:12px;font-weight:600;line-height:1.6}
+  .responsive-table td>*{flex:1;min-width:0}
+  .responsive-table td:has(> .cell-main){display:block}
+  .responsive-table td:has(> .cell-main)::before{display:block;flex:none;margin-bottom:2px}
+  /* 空状态行不显示标签 */
+  .responsive-table td[colspan]{display:block;padding:0}
+  .responsive-table td[colspan]::before{display:none}
+  .row-actions{justify-content:flex-start;flex-wrap:wrap}
+  .link-btn{padding:6px 8px;font-size:13px}
+
+  /* —— 漏斗 —— */
+  .funnel-label{width:62px;font-size:11px}
+  .funnel-num{width:64px;font-size:11px}
+  .funnel-row{gap:8px}
+  .funnel-bar{padding-left:8px;font-size:11px}
+
+  /* —— 看板 —— */
+  .kanban-col{min-width:80vw;width:80vw}
+
+  /* —— 图表 —— */
+  .chart-box{height:210px}
+  .bar-chart{height:175px;gap:6px}
+  .bar-label{font-size:10px}
+
+  /* —— 弹窗近全屏 —— */
+  .modal-overlay{padding:10px;align-items:flex-end}
+  .modal,.modal-lg{max-width:none;width:100%;max-height:94vh;border-radius:14px 14px 0 0}
+  .modal-head{padding:16px 18px}
+  .modal-head h3{font-size:16px}
+  .modal-body{padding:18px}
+  .modal-foot{padding:14px 18px}
+  .modal-foot .btn{flex:1}
+
+  /* —— 表单/详情 —— */
+  .form-row,.detail-grid{grid-template-columns:1fr;gap:0}
+  .detail-grid{gap:0}
+  .detail-item{padding:8px 0;border-bottom:1px solid var(--border)}
+
+  /* —— Toast —— */
+  #toast-root{left:14px;right:14px;top:14px}
+  .toast{min-width:0;width:100%}
+
+  /* —— 分页 —— */
+  .pagination{justify-content:center;flex-wrap:wrap}
+}
+
+@media(max-width:380px){
+  .stats-grid{grid-template-columns:1fr}
+  .stat-card{padding:12px}
+}
